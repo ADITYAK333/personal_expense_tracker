@@ -5,6 +5,8 @@ public class Main{
         Scanner sc=new Scanner(System.in);
         String choice=" hello";
         ExpenseManager manager= new ExpenseManager();
+        FileManager filemanager = new FileManager("expenses.txt");
+        manager.getExpenses().addAll(filemanager.load());
         while(!choice.equals("exit")){
             System.out.println("choice : enter  delete  total edit display ");
             choice = sc.nextLine();
@@ -20,6 +22,7 @@ public class Main{
                     if (expense<=0){ throw new IllegalArgumentException("expense should be positve");}
                     Expense entry =new Expense(name,category,expense);
                     manager.add(entry);
+                    filemanager.save(manager.getExpenses());
             } catch (IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }catch (InputMismatchException e){
@@ -33,7 +36,8 @@ public class Main{
                 if(delname==null || delname.isBlank()){
                     throw new IllegalArgumentException("feild cannot be empty");
                 }
-            manager.delete(delname);}
+            manager.delete(delname);
+            filemanager.save(manager.getExpenses());}
                 catch(IllegalArgumentException e){
                     System.out.println(e.getMessage());
                 }
@@ -53,11 +57,13 @@ public class Main{
                 String editcategory=sc.nextLine();
                 int editexpense=sc.nextInt();
                 manager.edit(editname,editcategory,editexpense);
+                filemanager.save(manager.getExpenses());
                 sc.nextLine();
             }catch (IllegalArgumentException e){
                 System.out.println(e.getMessage());
             }}
             else if (choice.equals("exit")){
+                filemanager.save(manager.getExpenses());
                 break;
             }
             else{
