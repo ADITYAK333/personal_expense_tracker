@@ -39,11 +39,14 @@ public class ExpenseManager {
                 expenses.get(i).setCategory(category);
                 expenses.get(i).setExpense(expense);
                 break;
-            }
+            }}
         if(!found){
                 System.out.println("no such entry");
             }
 
-        }
+        
+    }
+    public ArrayList<Expense> getExpenses(){
+        return expenses;
     }
 }
